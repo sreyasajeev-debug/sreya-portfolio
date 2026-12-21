@@ -1,0 +1,10 @@
+{
+  "name": "sreya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Sreya Sajeev Kumar K — static site for Vercel",
+  "scripts": {
+    "build": "echo \"Static site: the ready-to-serve files are in /public\"",
+    "dev": "npx --yes serve public -l 3000"
+  }
+}

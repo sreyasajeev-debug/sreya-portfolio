@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dailymattr — Case study · Sreya Sajeev Kumar K</title>
+<meta name="description" content="How Dailymattr rethinks the way a news app delivers the day's stories.">
+<meta name="theme-color" content="#0C0C0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dailymattr — Case study · Sreya Sajeev Kumar K">
+<meta property="og:description" content="How Dailymattr rethinks the way a news app delivers the day's stories.">
+<meta property="og:image" content="/assets/dailymattr-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230C0C0B%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Arial,sans-serif%22 font-size=%2236%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%238F7CFF%22%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+body{margin:0;background:#0C0C0B}
+a{color:#ECE8DF}a:hover{color:#8EA3B5}
+@keyframes rise{from{transform:translateY(110%);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.live .livebg{position:absolute;inset:0;background:#8EA3B5;transform:translateX(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.live:hover .livebg{transform:translateX(0)}
+.livearr{display:inline-block;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.live:hover .livearr{transform:translate(4px,-4px) rotate(10deg)}
+.lift{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.lift:hover{transform:translateY(-4px)}
+@keyframes wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.w{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.zoom{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.zoomwrap:hover .zoom{transform:scale(1.04)}
+.lift{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.lift:hover{transform:translateY(-6px);border-color:#8EA3B5}
+.dec{transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.dec:hover{padding-left:16px}
+.next{position:relative;overflow:hidden;transition:color .4s}
+.next .fillbg{position:absolute;inset:0;background:#8EA3B5;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.next:hover .fillbg{transform:translateY(0)}
+.next:hover{color:#0C0C0B}
+@supports (animation-timeline: view()){.rv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div id="dc-root" aria-busy="true"></div>
+<template id="dc-template">
+<div style="position: relative; background: #0C0C0B; color: #ECE8DF; font-family: 'Inter Tight', system-ui, sans-serif; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; background: #8EA3B5; transform-origin: top; transform: scaleY(0); animation: wipe .9s cubic-bezier(.7,0,.2,1) both; z-index: 20; pointer-events: none"></div>
+
+<nav style="max-width: 1360px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<a href="/" style="text-decoration: none; border: 1px solid #3A3934; padding: 12px 20px; border-radius: 999px">← All work</a>
+<span style="color: #8A867D">Case 01 / 06 — News app</span>
+<a href="/mode" style="text-decoration: none">Next: MODE →</a>
+</nav>
+
+<header style="position: relative; max-width: 1360px; margin: 0 auto; padding: 72px 40px 56px; box-sizing: border-box">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8EA3B5; animation: fade .8s .3s both; display: inline-block">(01) News app · 2026</span>
+<h1 style="margin: 24px 0 32px; font-weight: 800; font-size: clamp(64px, 12vw, 190px); line-height: .9; letter-spacing: -0.06em; overflow: hidden; padding-bottom: .06em"><span class="w" style="animation-delay: 0.150s">D</span><span class="w" style="animation-delay: 0.195s">a</span><span class="w" style="animation-delay: 0.240s">i</span><span class="w" style="animation-delay: 0.285s">l</span><span class="w" style="animation-delay: 0.330s">y</span><span class="w" style="animation-delay: 0.375s">m</span><span class="w" style="animation-delay: 0.420s">a</span><span class="w" style="animation-delay: 0.465s">t</span><span class="w" style="animation-delay: 0.510s">t</span><span class="w" style="animation-delay: 0.555s">r</span></h1>
+<p style="margin: 0; max-width: 820px; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #C9C5BC; animation: fade 1s .7s both">Rethinking how a news app delivers the day’s stories.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px; animation: fade 1s .9s both">
+<a href="https://play.google.com/store/apps/details?id=com.dailymattr" target="_blank" rel="noopener" class="live" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; text-decoration: none; background: #ECE8DF; color: #0C0C0B; padding: 20px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">
+<span class="livebg" aria-hidden="true"></span>
+<span style="position: relative; width: 9px; height: 9px; border-radius: 50%; background: #0C0C0B; animation: pulse 1.6s ease-in-out infinite"></span>
+<span style="position: relative">View live website</span>
+<span class="livearr" style="position: relative">↗</span></a>
+</div>
+<svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="position: absolute; right: 70px; bottom: -110px; z-index: 3; background: #0C0C0B; border-radius: 50%; animation: spin 16s linear infinite">
+<defs><path id="c01" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
+<text font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="5" fill="#8EA3B5"><textPath href="#c01">CASE STUDY · DAILYMATTR · CASE STUDY ·</textPath></text>
+</svg>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; animation: fade 1.1s .9s both">
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #8EA3B5; "><img class="zoom" src="/assets/dailymattr-hero.jpg" alt="Dailymattr streak, personalised feed and video explainer screens on three phones" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin-top: 40px"><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Role</span><span style="font-size: 18px; font-weight: 500">Designer</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Client</span><span style="font-size: 18px; font-weight: 500">Tamada Media</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Timeline</span><span style="font-size: 18px; font-weight: 500">6 weeks</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Year</span><span style="font-size: 18px; font-weight: 500">2026</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Tools</span><span style="font-size: 18px; font-weight: 500">Figma, Adobe XD</span></div></div>
+</section>
+
+<section class="rv" style="max-width: 1360px; margin: 0 auto; padding: 140px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(01)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">The <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8EA3B5">problem</span></h2></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.4; letter-spacing: -0.01em">With large amounts of information available online, users often find it difficult to identify relevant news and consume updates quickly. Cluttered layouts and lengthy content can make everyday news browsing overwhelming.</p>
+<div style="background: #8EA3B5; color: #0C0C0B; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">The solution, in short</span><p style="margin: 0; font-size: 19px; line-height: 1.5">Dailymattr delivers a simplified news experience through organised categories, short-format content and engaging updates, helping users stay informed without spending unnecessary time searching for information.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(02)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">Research &amp; <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8EA3B5">insights</span></h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[User interviews]</span><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[Competitor audit]</span><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[Survey]</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8EA3B5">01</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Information Overload</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">Users need news presented in a clear and digestible format without unnecessary complexity.</p></div><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8EA3B5">02</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Relevant Content Discovery</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">Well-organised categories help users quickly discover news based on their interests and preferences.</p></div><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8EA3B5">03</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Quick Content Consumption</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">Short-format articles and video updates make it easier for users to stay informed during busy schedules.</p></div></div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
+<div class="rv" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(03)</span>
+<h2 style="margin: 0 0 16px; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">How it took <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8EA3B5">shape</span></h2>
+<div style="border-bottom: 1px solid #2A2926"><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8EA3B5; padding-top: 8px">01</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Organising News Discovery</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Created a structured content experience with clear categories and intuitive navigation.</span></div></div><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8EA3B5; padding-top: 8px">02</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Designing for Readability</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Focused on typography, spacing and content hierarchy to make news easier to read and understand.</span></div></div><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8EA3B5; padding-top: 8px">03</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Making Content More Engaging</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Designed an experience that supports video updates, bookmarking and content sharing for more interactive news consumption.</span></div></div></div>
+</div>
+<div class="rv" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #24231F; "><img class="zoom" src="/assets/dailymattr-onboarding.jpg" alt="Dailymattr splash screen and Make it yours onboarding screen" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #1C1B19; "><img class="zoom" src="/assets/dailymattr-flow.jpg" alt="Dailymattr Watch, Listen and AI context screens on three phones" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(04)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">The final <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8EA3B5">design</span></h2></div>
+<div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #8EA3B5; "><img class="zoom" src="/assets/dailymattr-final.jpg" alt="All six Dailymattr screens side by side" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; box-sizing: border-box; padding: 0"></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #24231F; "><img class="zoom" src="/assets/dailymattr-listen.png" alt="Dailymattr Listen as you go audio stories screen" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; box-sizing: border-box; padding: 28px"></div></div><div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #1C1B19; "><img class="zoom" src="/assets/dailymattr-context.png" alt="Dailymattr AI assistant Nia bringing context to a story" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; box-sizing: border-box; padding: 28px"></div></div><div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #24231F; "><img class="zoom" src="/assets/dailymattr-habit.png" alt="Dailymattr reading streak and weekly rank screen" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; box-sizing: border-box; padding: 28px"></div></div>
+</div>
+</section>
+
+<section style="margin-top: 140px; background: #8EA3B5; color: #0C0C0B">
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">(05)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">Results</h2></div>
+<p class="rv" style="margin: 0; max-width: 900px; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">“Dailymattr taught me that great information design is about making content easier to discover, understand and consume.”</p>
+<a href="https://play.google.com/store/apps/details?id=com.dailymattr" target="_blank" rel="noopener" class="lift" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: #0C0C0B; color: #ECE8DF; padding: 20px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">See it live ↗</a>
+</div>
+</section>
+
+<a href="/mode" class="next" style="display: block; text-decoration: none; border-bottom: 1px solid #2A2926">
+<span class="fillbg" aria-hidden="true"></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 16px; max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">Next case — (02) Agency website</span>
+<span style="font-weight: 800; font-size: clamp(64px, 11vw, 170px); line-height: .88; letter-spacing: -0.06em">MODE →</span>
+</span>
+</a>
+<footer style="max-width: 1360px; margin: 0 auto; padding: 28px 40px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">
+<a href="/" style="text-decoration: none">← All work</a><span>© 2026 Sreya Sajeev Kumar K</span>
+</footer>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif;color:#ECE8DF">This portfolio needs JavaScript turned on.</p></noscript>
+<script type="text/x-dc" data-props='{"$preview":{"width":1440,"height":6160}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="/dc-lite.js" defer></script>
+</body>
+</html>

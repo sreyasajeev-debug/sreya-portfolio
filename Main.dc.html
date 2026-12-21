@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sreya Sajeev Kumar K — Product Designer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0B}
+a{color:#ECE8DF}a:hover{color:#8F7CFF}
+@keyframes curtain{0%,70%{transform:translateY(0)}100%{transform:translateY(-100%)}}
+@keyframes rise{from{transform:translateY(110%);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fillbar{from{transform:scaleX(0)}}
+@keyframes blink{50%{opacity:0}}
+.w{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.track:hover{animation-play-state:paused}
+.run{animation-name:fillbar}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes pop{from{transform:scale(0)}}
+.ccard:hover{transform:translateY(-4px)}
+.sl{transition:padding .3s}.sl:hover{padding-left:8px;color:#8F7CFF}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+.hl{background-image:linear-gradient(#8F7CFF,#8F7CFF);background-size:0% 100%;background-repeat:no-repeat;transition:background-size .5s cubic-bezier(.7,0,.2,1),color .3s;color:#ECE8DF}
+.hl:hover{background-size:100% 100%;color:#0C0C0B}
+.dots{background-color:#121211;background-image:radial-gradient(#2E2D2A 1.2px,transparent 1.2px);background-size:24px 24px}
+.row{transition:padding .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.row:hover{padding-left:28px;color:#8F7CFF}
+.ltr{display:inline-block;transition:transform .45s cubic-bezier(.2,1.6,.4,1),color .2s}
+.ltr:hover{transform:translateY(-.18em) rotate(-6deg);color:#8F7CFF}
+.lift{transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.lift:hover{transform:translateY(-4px)}
+@supports (animation-timeline: view()){.rv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+@media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div onMouseMove="{{moveRoot}}" style="position: relative; background: #0C0C0B; color: #ECE8DF; font-family: 'Inter Tight', system-ui, sans-serif; overflow: hidden; cursor: default">
+
+<!-- SPLASH -->
+<sc-if value="{{showSplash}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: min(100vh, 900px); min-height: 720px; z-index: 60; pointer-events: {{splashPE}}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 50.5%; background: #0C0C0B; transform: {{topT}}; transition: transform 1s cubic-bezier(.7,0,.2,1)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 50.5%; background: #0C0C0B; transform: {{botT}}; transition: transform 1s cubic-bezier(.7,0,.2,1)"></div>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 40px; box-sizing: border-box; opacity: {{splashOp}}; transition: opacity .35s">
+<svg aria-hidden="true" viewBox="0 0 600 600" width="600" height="600" style="position: absolute; left: 50%; top: 50%; margin: -300px 0 0 -300px; animation: spin 40s linear infinite; opacity: .9">
+<circle cx="300" cy="300" r="280" fill="none" stroke="#2A2926" stroke-width="1" stroke-dasharray="2 10"></circle>
+<circle cx="300" cy="300" r="210" fill="none" stroke="#2A2926" stroke-width="1"></circle>
+<circle cx="300" cy="20" r="6" fill="#8F7CFF"></circle><circle cx="510" cy="300" r="4" fill="#ECE8DF"></circle><circle cx="90" cy="300" r="3" fill="#8F7CFF"></circle>
+</svg>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">
+<span>Sreya Sajeev Kumar K</span><span>Portfolio — 2026</span><span style="color: #ECE8DF">{{count}}%</span>
+</div>
+<div style="position: relative; text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
+<div style="font-weight: 800; font-size: clamp(64px, 13vw, 200px); line-height: .9; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; min-height: .9em">{{scramble}}</div>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(24px, 2.4vw, 36px); color: #C9C5BC">a product designer who <span style="color: #8F7CFF">builds</span> what she designs</span>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 22px">
+<span style="display: block; height: 2px; background: #2A2926"><span style="display: block; height: 100%; width: {{countPct}}; background: #8F7CFF; transition: width .2s"></span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; min-width: 200px">{{loadLabel}}</span>
+<button onPointerDown="{{holdStart}}" onPointerUp="{{holdEnd}}" onPointerLeave="{{holdEnd}}" onClick="{{holdClick}}" aria-label="Hold to enter the portfolio" style="position: relative; width: 132px; height: 132px; border-radius: 50%; border: 0; background: {{holdBg}}; color: {{holdFg}}; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; line-height: 1.2; opacity: {{holdOp}}; transform: scale({{holdScale}}); transition: transform .3s cubic-bezier(.2,1.6,.4,1), opacity .4s, background .3s; touch-action: none">
+<svg aria-hidden="true" viewBox="0 0 132 132" width="132" height="132" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="66" cy="66" r="62" fill="none" stroke="#2A2926" stroke-width="2"></circle><circle cx="66" cy="66" r="62" fill="none" stroke="#8F7CFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="{{ringOff}}"></circle></svg>
+<span style="position: relative">Hold<br>to enter</span>
+</button>
+<button onClick="{{skip}}" class="lift" style="font: inherit; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ECE8DF; background: transparent; border: 1px solid #3A3934; border-radius: 999px; padding: 12px 18px; cursor: pointer; min-width: 200px">Skip intro →</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- cursor ring -->
+<div aria-hidden="true" style="position: absolute; left: {{cx}}px; top: {{cy}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1.5px solid #ECE8DF; border-radius: 50%; pointer-events: none; z-index: 40; mix-blend-mode: difference; transition: left .12s ease-out, top .12s ease-out; opacity: {{co}}"></div>
+
+<!-- NAV -->
+<nav style="max-width: 1360px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px">
+<a href="#top" style="text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -0.02em">Sreya<span style="color: #8F7CFF">°</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">
+<span>India · {{time}} IST</span>
+<a href="#work" style="text-decoration: none">Work</a>
+<a href="#process" style="text-decoration: none">Process</a>
+<a href="#about" style="text-decoration: none">About</a>
+<a href="#contact" class="lift" style="text-decoration: none; color: #0C0C0B; background: #ECE8DF; padding: 12px 20px; border-radius: 999px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 14px">Let's talk</a>
+</div>
+</nav>
+
+<sc-if value="{{entered}}" hint-placeholder-val="{{true}}">
+<!-- HERO with x-ray reveal -->
+<section id="top" onMouseMove="{{moveHero}}" onMouseLeave="{{leaveHero}}" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 72px 40px 96px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; margin-bottom: 40px">
+<span style="animation: fade 1s .3s both">(Product designer — portfolio 2026)</span>
+<span style="animation: fade 1s .4s both"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #8F7CFF; margin-right: 8px; animation: blink 1.4s steps(1) infinite"></span>Open to product roles</span>
+</div>
+<div style="position: relative">
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(56px, 9.4vw, 148px); line-height: .92; letter-spacing: -0.055em">
+<span style="display: block; overflow: hidden"><span class="w" style="animation-delay: .35s">I design</span></span>
+<span style="display: block; overflow: hidden"><span class="w" style="animation-delay: .45s">products</span> <span class="w" style="animation-delay: .55s; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8F7CFF">people</span></span>
+<span style="display: block; overflow: hidden"><span class="w" style="animation-delay: .65s">actually feel.</span></span>
+</h1>
+<div aria-hidden="true" style="position: absolute; inset: -20px; padding: 20px; background: #8F7CFF; color: #0C0C0B; clip-path: circle({{rr}}px at {{rx}}px {{ry}}px); transition: clip-path .35s cubic-bezier(.2,.8,.2,1); pointer-events: none">
+<div style="font-weight: 800; font-size: clamp(56px, 9.4vw, 148px); line-height: .92; letter-spacing: -0.055em">
+<span style="display: block">I sweat</span>
+<span style="display: block">every <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">pixel</span></span>
+<span style="display: block">&amp; build it.</span>
+</div>
+</div>
+</div>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end">
+<p style="margin: 0; max-width: 480px; font-size: 20px; line-height: 1.5; color: #C9C5BC; animation: fade 1s .9s both">Hi, I'm <b style="color: #ECE8DF">Sreya Sajeev Kumar K</b> - a product designer working across
+<span style="display: inline-block; height: 1.5em; overflow: hidden; vertical-align: bottom">
+<span style="display: flex; flex-direction: column; transform: {{wordShift}}; transition: transform .7s cubic-bezier(.7,0,.2,1); color: #8F7CFF; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px">
+<span style="height: 1.25em">healthcare SaaS</span><span style="height: 1.25em">smart mobility</span><span style="height: 1.25em">food ordering</span><span style="height: 1.25em">news &amp; media</span></span></span>, from research to shipped non coder designer.</p>
+<a href="#work" onMouseMove="{{magnet}}" onMouseLeave="{{magnetOff}}" style="text-decoration: none; display: inline-flex; align-items: center; gap: 14px; background: #ECE8DF; color: #0C0C0B; padding: 22px 30px; border-radius: 999px; font-weight: 600; font-size: 17px; transform: {{mag}}; transition: transform .3s cubic-bezier(.2,.8,.2,1); animation: fade 1s 1s both">See selected work
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a>
+</div>
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">↳ move your cursor over the headline</p>
+</section>
+
+</sc-if>
+<sc-if value="{{notEntered}}" hint-placeholder-val="{{false}}"><div style="height: min(100vh, 900px); min-height: 720px"></div></sc-if>
+
+<!-- MARQUEE -->
+<div style="border-top: 1px solid #2A2926; border-bottom: 1px solid #2A2926; padding: 26px 0; white-space: nowrap; overflow: hidden">
+<div class="track" style="font-size: 44px; font-weight: 500; letter-spacing: -0.03em">
+<span style="padding-right: 48px">Product thinking <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Interaction design <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Design systems <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Prototyping <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Framer builds <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i></span>
+<span style="padding-right: 48px">Product thinking <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Interaction design <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Design systems <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Prototyping <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i> Framer builds <i style="font-family: 'Instrument Serif', serif; color: #8F7CFF">✳</i></span>
+</div>
+</div>
+
+<!-- WORK -->
+<section id="work" onMouseMove="{{moveWork}}" onMouseLeave="{{leaveWork}}" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 120px 40px 80px; box-sizing: border-box">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(48px, 7vw, 104px); line-height: .9; letter-spacing: -0.05em">Selected <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">work</span><sup style="font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #8F7CFF; letter-spacing: 0; vertical-align: top; margin-left: 6px">(06)</sup></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" class="lift" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid #3A3934; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="border-top: 1px solid #2A2926">
+<a href="Dailymattr.dc.html" onMouseEnter="{{h2}}" class="row" style="opacity: {{o2}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">01</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Dailymattr</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">News app</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2026 ↗</span>
+</a>
+<a href="Agency.dc.html" onMouseEnter="{{h5}}" class="row" style="opacity: {{o5}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">02</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Mode</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">Mobile App</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2026 ↗</span>
+</a>
+<a href="Simpld.dc.html" onMouseEnter="{{h0}}" class="row" style="opacity: {{o0}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">03</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Simpld</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">Healthcare SaaS platform</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2024 ↗</span>
+</a>
+<a href="Parkplus.dc.html" onMouseEnter="{{h1}}" class="row" style="opacity: {{o1}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">04</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Parkplus</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">Smart parking app</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2024 ↗</span>
+</a>
+<a href="Dashiee.dc.html" onMouseEnter="{{h3}}" class="row" style="opacity: {{o3}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">05</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">DASHIEE</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">Food ordering ecosystem</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2022 ↗</span>
+</a>
+<a href="Coffee.dc.html" onMouseEnter="{{h4}}" class="row" style="opacity: {{o4}}; text-decoration: none; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid #2A2926; transition: opacity .4s, padding .5s cubic-bezier(.2,.8,.2,1), color .3s">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; width: 40px">06</span>
+<span style="flex: 1 1 380px; font-weight: 600; font-size: clamp(36px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Coffee Machine</span>
+<span style="font-size: 15px; color: #8A867D; width: 240px">Product design</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">2023 ↗</span>
+</a>
+</div>
+<!-- floating preview -->
+<div aria-hidden="true" style="position: absolute; left: {{px}}px; top: {{py}}px; width: 320px; height: 220px; margin: -110px 0 0 40px; border-radius: 14px; background: {{pc}}; color: #0C0C0B; pointer-events: none; opacity: {{po}}; transform: scale({{ps}}) rotate(-4deg); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1), left .25s ease-out, top .25s ease-out, background .4s; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; box-sizing: border-box; z-index: 5">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{pn}} / 06 — open case study</span>
+<span style="font-weight: 800; font-size: 44px; letter-spacing: -0.04em; line-height: .9">{{pt}}</span>
+<span style="position: absolute; right: 18px; top: 18px; width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid #0C0C0B; display: flex; align-items: center; justify-content: center; font-size: 22px">↗</span>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="max-width: 1360px; margin: 0 auto; padding: 100px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px">
+<div class="rv" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 24px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(How I work)</span>
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: .92; letter-spacing: -0.05em">From messy idea to <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #8F7CFF; letter-spacing: -0.02em">shipped</span> product.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C5BC; max-width: 420px">Four steps, on loop. Click any step — or let it play.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.pick}}" style="font: inherit; color: inherit; text-align: left; background: transparent; border: 0; border-top: 1px solid #2A2926; padding: 28px 0; cursor: pointer; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; gap: 24px; align-items: baseline; width: 100%">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{s.numColor}}">{{s.n}}</span>
+<span style="font-weight: 600; font-size: 40px; letter-spacing: -0.03em; color: {{s.titleColor}}; transition: color .3s">{{s.title}}</span>
+</span>
+<span style="display: block; width: 100%; height: 2px; background: #2A2926; overflow: hidden"><span class="{{s.barClass}}" style="display: block; height: 100%; background: #8F7CFF; transform-origin: left; transform: {{s.barScale}}; animation-duration: 3.2s; animation-timing-function: linear"></span></span>
+<span style="font-size: 17px; line-height: 1.55; color: #C9C5BC; max-height: {{s.h}}; overflow: hidden; transition: max-height .5s cubic-bezier(.2,.8,.2,1); padding-left: 56px">{{s.desc}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(About) — part designer, part builder, fully…</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8F7CFF">↳ move through the letters</span>
+</div>
+<div onMouseMove="{{magMove}}" onMouseLeave="{{magLeave}}" aria-label="curious." style="display: flex; justify-content: space-between; align-items: center; height: clamp(160px, 22vw, 320px); margin: -40px 0; user-select: none; cursor: crosshair">
+<sc-for list="{{letters}}" as="L" hint-placeholder-count="8">
+<span aria-hidden="true" style="display: inline-block; font-weight: 800; font-size: clamp(110px, 21vw, 300px); line-height: 1; letter-spacing: -0.04em; transform: {{L.tf}}; color: {{L.color}}; transition: transform .35s cubic-bezier(.2,1.4,.4,1), color .3s, font-style .2s; font-family: {{L.font}}; font-style: {{L.style}}">{{L.ch}}</span>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: stretch">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D; margin-bottom: 18px">(Personality dial) — pick a side of me</span>
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
+<button onMouseEnter="{{m.pick}}" onFocus="{{m.pick}}" onClick="{{m.pick}}" style="font: inherit; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #2A2926; padding: 16px 0; cursor: pointer; display: flex; align-items: baseline; gap: 20px; color: {{m.color}}; transition: color .3s, padding .4s cubic-bezier(.2,.8,.2,1); padding-left: {{m.indent}}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{m.numColor}}">{{m.n}}</span>
+<span style="font-weight: 600; font-size: clamp(34px, 3.6vw, 54px); letter-spacing: -0.04em; line-height: 1">{{m.label}}</span>
+</button>
+</sc-for>
+</div>
+<div onMouseMove="{{stageMove}}" onMouseLeave="{{stageLeave}}" style="flex: 999 1 560px; min-width: 0; position: relative; min-height: 560px; border-radius: 28px; background: #121211; border: 1px solid #2A2926; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; width: 360px; height: 360px; left: 50%; top: 50%; margin: -180px 0 0 -180px; transform: translate({{bx}}px, {{by}}px) rotate({{brot}}deg); transition: transform 1.1s cubic-bezier(.2,.8,.2,1)">
+<div style="width: 100%; height: 100%; background: #8F7CFF; border-radius: {{blobR}}; transition: border-radius 1.1s cubic-bezier(.7,0,.2,1); animation: breathe 6s ease-in-out infinite"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; width: 560px; height: 560px; left: 50%; top: 50%; margin: -280px 0 0 -280px; border: 1px dashed #3A3934; border-radius: 50%; animation: spin 50s linear infinite"></div>
+<div style="position: relative; z-index: 2; max-width: 360px; padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 18px; color: #0C0C0B">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{modeTag}}</span>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(30px, 3vw, 44px); line-height: 1.08">{{modeLine}}</span>
+</div>
+<span style="position: absolute; left: 24px; bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">{{modeIdx}} / 04</span>
+<span style="position: absolute; right: 24px; bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">auto-plays · hover to steer</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}" style="flex: 0 1 400px; min-width: 0; perspective: 1100px; animation: bob 5s ease-in-out infinite">
+<button onClick="{{flip}}" aria-label="Flip the card" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left">
+<span style="display: block; position: relative; width: 100%; aspect-ratio: 4 / 5.4; transform-style: preserve-3d; transform: {{tf}}; transition: transform .7s cubic-bezier(.2,.8,.2,1)">
+<span style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 24px; background: #171715; border: 1px solid #2A2926; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.9)">
+<span style="display: block; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; background: #24231F"><img src="/_blob/0cc7f5888cbbbceaae3a3d25e6361e4c" alt="Portrait of Sreya Sajeev Kumar K at her desk" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%"></span>
+<span style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px"><span style="font-weight: 600; font-size: 18px">Sreya Sajeev Kumar K</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8F7CFF">click to flip ↻</span></span>
+</span>
+<span style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 24px; background: #8F7CFF; color: #0C0C0B; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">(What I do)</span>
+<span style="display: block; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(38px, 3.6vw, 52px); line-height: 0.98; letter-spacing: -0.04em">Turning your ideas into <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">pixel perfect.</span></span>
+<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span>Product designer · India</span><span>↻</span></span>
+</span>
+</span>
+</button>
+</div>
+<div class="rv" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.45; letter-spacing: -0.01em; color: #C9C5BC">I'm a <span class="hl">multidisciplinary product designer</span> and <span class="hl">no-code builder</span> who transforms <span class="hl">real user problems</span> into intuitive digital experiences. From understanding user needs and mapping journeys to designing scalable interfaces and <span class="hl">building in Framer</span>, I take ownership of the entire process, ensuring a seamless transition from concept to launch.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #2A2926">
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">Currently</span><span style="font-size: 17px"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #8F7CFF; margin-right: 10px; animation: pulse 1.6s ease-in-out infinite"></span>Open to product design roles</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">Based in</span><span style="font-size: 17px">India · {{time}} IST</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">Toolkit</span><span style="font-size: 17px">Figma · Framer · FigJam</span></div>
+</div>
+<a href="https://drive.google.com/file/d/10X7NC78gf_menfJc_-F_I5tSO7jNkKnX/view?usp=drivesdk" target="_blank" rel="noopener" class="lift" style="align-self: flex-start; text-decoration: none; border: 1px solid #ECE8DF; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 15px">View résumé ↗</a>
+</div>
+</div>
+<div onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" class="dots" style="position: relative; height: 480px; border-radius: 24px; border: 1px solid #2A2926; overflow: hidden; touch-action: none">
+<div style="position: absolute; left: 28px; right: 28px; top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; z-index: 30; pointer-events: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(Playground) — things I'm made of. Grab one and drag it around.</span>
+<span style="display: flex; gap: 8px; pointer-events: auto"><button onClick="{{gravity}}" class="lift" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid #3A3934; background: {{gravBg}}; color: {{gravFg}}; cursor: pointer">{{gravLabel}}</button><button onClick="{{shuffle}}" class="lift" style="pointer-events: auto; font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 0; background: #ECE8DF; color: #0C0C0B; cursor: pointer">Shuffle ✦</button></span>
+</div>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="12">
+<button onPointerDown="{{c.down}}" style="position: absolute; left: {{c.x}}%; top: {{c.y}}%; transform: translate(-50%, -50%) rotate({{c.r}}deg) scale({{c.s}}); transition: {{c.tr}}; z-index: {{c.z}}; font: inherit; font-size: clamp(16px, 1.7vw, 24px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; padding: 16px 26px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; cursor: grab; touch-action: none; box-shadow: 0 20px 40px -20px rgba(0,0,0,.8)">{{c.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 48px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">
+<span>(Got a product that deserves better?)</span>
+<span><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #8F7CFF; margin-right: 10px; animation: pulse 1.6s ease-in-out infinite"></span>Available for new projects · India {{time}} IST</span>
+</div>
+<h2 aria-label="Let's talk" style="margin: 24px 0 48px; font-weight: 800; font-size: clamp(80px, 17vw, 260px); line-height: .85; letter-spacing: -0.06em; cursor: default">
+<span aria-hidden="true" class="ltr">L</span><span aria-hidden="true" class="ltr">e</span><span aria-hidden="true" class="ltr">t</span><span aria-hidden="true" class="ltr">’</span><span aria-hidden="true" class="ltr">s</span> <span aria-hidden="true" class="ltr" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8F7CFF">t</span><span aria-hidden="true" class="ltr" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8F7CFF">a</span><span aria-hidden="true" class="ltr" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8F7CFF">l</span><span aria-hidden="true" class="ltr" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #8F7CFF">k</span>
+</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<button onClick="{{copyEmail}}" class="ccard" style="font: inherit; text-align: left; cursor: pointer; border-radius: 22px; border: 1px solid #2A2926; background: {{emailBg}}; color: {{emailFg}}; padding: 28px; display: flex; flex-direction: column; gap: 18px; transition: background .4s, color .4s, transform .4s cubic-bezier(.2,.8,.2,1)">
+<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span>Email</span><span>{{emailHint}}</span></span>
+<span style="font-weight: 600; font-size: clamp(16px, 1.55vw, 22px); letter-spacing: -0.03em; white-space: nowrap">sreyadesign89210@gmail.com</span>
+</button>
+<button onClick="{{copyPhone}}" class="ccard" style="font: inherit; text-align: left; cursor: pointer; border-radius: 22px; border: 1px solid #2A2926; background: {{phoneBg}}; color: {{phoneFg}}; padding: 28px; display: flex; flex-direction: column; gap: 18px; transition: background .4s, color .4s, transform .4s cubic-bezier(.2,.8,.2,1)">
+<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span>Phone</span><span>{{phoneHint}}</span></span>
+<span style="font-weight: 600; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -0.03em">+91 8921018447</span>
+</button>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<a href="https://wa.me/918921018447" class="ccard" style="text-decoration: none; border-radius: 22px; background: #8F7CFF; color: #0C0C0B; padding: 24px; display: flex; flex-direction: column; gap: 28px; transition: transform .4s cubic-bezier(.2,.8,.2,1)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">WhatsApp</span><span style="font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Chat with me ↗</span></a>
+<div style="border-radius: 22px; border: 1px solid #2A2926; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">Elsewhere</span>
+<span style="display: flex; flex-direction: column; gap: 8px; font-size: 17px"><a href="https://www.linkedin.com/in/sreya-sajeev-81662926a/" target="_blank" rel="noopener" class="sl" style="text-decoration: none">LinkedIn ↗</a><a href="https://www.instagram.com/designstorywithme/" target="_blank" rel="noopener" class="sl" style="text-decoration: none">Instagram ↗</a></span>
+</div>
+</div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border-radius: 22px; background: #121211; border: 1px solid #2A2926; padding: 36px; display: flex; flex-direction: column; gap: 26px">
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 30px; letter-spacing: -0.03em">Start a project</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">takes 30 seconds</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">I need help with</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ptypes}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; transition: background .25s, color .25s">{{t.label}}</button>
+</sc-for>
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Your name<input type="text" placeholder="Jane Doe" style="font: inherit; font-size: 17px; color: #ECE8DF; background: transparent; border: 0; border-bottom: 1px solid #3A3934; padding: 12px 0; outline: none; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Your email<input type="email" placeholder="jane@company.com" style="font: inherit; font-size: 17px; color: #ECE8DF; background: transparent; border: 0; border-bottom: 1px solid #3A3934; padding: 12px 0; outline: none; width: 100%"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Tell me about it<textarea rows="3" placeholder="What are you building, and when do you need it?" style="font: inherit; font-size: 17px; color: #ECE8DF; background: transparent; border: 0; border-bottom: 1px solid #3A3934; padding: 12px 0; outline: none; width: 100%; resize: none"></textarea></label>
+<button onClick="{{send}}" class="lift" style="align-self: flex-start; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 18px 30px; border-radius: 999px; border: 0; background: {{sendBg}}; color: #0C0C0B; font-weight: 600; font-size: 17px; transition: background .3s">{{sendLabel}}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{planeTf}}; transition: transform .8s cubic-bezier(.7,0,.2,1)"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; min-height: 380px; animation: fade .8s both">
+<span style="width: 72px; height: 72px; border-radius: 50%; background: #8F7CFF; color: #0C0C0B; display: flex; align-items: center; justify-content: center; font-size: 32px; animation: pop .6s cubic-bezier(.2,1.6,.4,1) both">✓</span>
+<span style="font-weight: 800; font-size: clamp(40px, 4vw, 60px); letter-spacing: -0.05em; line-height: .95">Message sent.<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #8F7CFF; letter-spacing: -0.02em">Talk soon.</span></span>
+<button onClick="{{resetForm}}" style="font: inherit; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ECE8DF; background: transparent; border: 1px solid #3A3934; border-radius: 999px; padding: 12px 18px; cursor: pointer">Send another →</button>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="margin-top: 120px"><footer style="padding-top: 24px; border-top: 1px solid #2A2926; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">
+<span>Designing with clarity, culture, and craft.</span>
+<span>© 2026 Sreya Sajeev Kumar K</span>
+<a href="#top" style="text-decoration: none">Back to top ↑</a>
+</footer></div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6560}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const C = [
+      ['Figma', 14, 32, -8], ['Framer', 34, 62, 6], ['UX research', 58, 30, -4], ['Design systems', 80, 58, 7],
+      ['Prototyping', 20, 76, 5], ['Typography', 46, 84, -6], ['Interaction design', 70, 82, 3], ['Branding', 88, 30, -10],
+      ['Systems thinking', 38, 42, 9], ['Curiosity', 60, 56, -3], ['Pixel pushing', 12, 54, 4], ['Motion', 84, 76, -7]
+    ];
+    this.state = { count: 0, time: '', word: 0, cx: 0, cy: 0, co: 0, rx: 0, ry: 0, rr: 0, mx: 0, my: 0,
+      filter: 'all', active: -1, px: 0, py: 0, step: 0, tx: 0, ty: 0, copied: false,
+      entered: false, leaving: false, gone: false, hold: 0, scramble: 'SREYA', flipped: false,
+      chips: C.map(([label, x, y, r], i) => ({ label, x, y, r, z: i + 1 })), drag: -1, zTop: 20,
+      lx: -9999, ly: -9999, lw: 1, lh: 1, mode: 0, modeHover: false, sx: 0, sy: 0, grav: false, copiedE: false, copiedP: false, ptype: 0, sending: false, sentF: false };
+  }
+  reduce() { return !!(this.mq && this.mq.matches); }
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const fmt = () => { try { return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }); } catch (e) { return ''; } };
+    this.setState({ time: fmt(), count: this.reduce() ? 100 : 0 });
+    this.clock = setInterval(() => this.setState({ time: fmt() }), 15000);
+    if (!this.reduce()) {
+      this.counter = setInterval(() => {
+        const c = Math.min(100, this.state.count + 1 + Math.round(Math.random() * 3));
+        this.setState({ count: c }); if (c >= 100) clearInterval(this.counter);
+      }, 45);
+      const words = ['DESIGNER', 'THINKER', 'BUILDER', 'SREYA'];
+      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+/<>';
+      let w = 0;
+      const scrambleTo = (target) => {
+        let f = 0; clearInterval(this.scr);
+        this.scr = setInterval(() => {
+          f++;
+          const out = target.split('').map((ch, k) => (k < f / 2 ? ch : glyphs[Math.floor(Math.random() * glyphs.length)])).join('');
+          this.setState({ scramble: out });
+          if (f / 2 >= target.length) clearInterval(this.scr);
+        }, 40);
+      };
+      scrambleTo(words[0]);
+      this.wordLoop = setInterval(() => {
+        if (this.state.count >= 100) { clearInterval(this.wordLoop); scrambleTo('SREYA°'); return; }
+        w = (w + 1) % 3; scrambleTo(words[w]);
+      }, 1300);
+    }
+    this.start = () => {
+      this.stop();
+      if (this.reduce()) return;
+      this.words = setInterval(() => this.setState({ word: (this.state.word + 1) % 4 }), 2200);
+      this.steps = setInterval(() => this.setState({ step: (this.state.step + 1) % 4 }), 3200);
+      this.modesT = setInterval(() => { if (!this.state.modeHover) this.setState({ mode: (this.state.mode + 1) % 4 }); }, 3600);
+    };
+    this.stop = () => { clearInterval(this.words); clearInterval(this.steps); clearInterval(this.modesT); };
+    this.start();
+    this.onMq = () => (this.reduce() ? this.stop() : this.start());
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() {
+    [this.clock, this.counter, this.scr, this.wordLoop, this.holdT].forEach((t) => clearInterval(t));
+    this.stop && this.stop();
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+  enter() {
+    clearInterval(this.holdT); clearInterval(this.wordLoop); clearInterval(this.scr);
+    this.setState({ leaving: true, entered: true, hold: 100, scramble: 'SREYA°' });
+    setTimeout(() => this.setState({ gone: true }), this.reduce() ? 0 : 1050);
+  }
+  renderVals() {
+    const s = this.state;
+    const A = '#8F7CFF';
+    const rel = (e) => { const r = e.currentTarget.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
+    const ready = s.count >= 100;
+    const P = [
+      { n: '03', t: 'Simpld', c: '#A9B8A0', cat: 'saas' },
+      { n: '04', t: 'Parkplus', c: '#C9826B', cat: 'mobile' },
+      { n: '01', t: 'Dailymattr', c: '#8EA3B5', cat: 'mobile' },
+      { n: '05', t: 'DASHIEE', c: '#CDB892', cat: 'mobile' },
+      { n: '06', t: 'Coffee Machine', c: '#B39AB0', cat: 'product' },
+      { n: '02', t: 'Mode', c: A, cat: 'mobile' }
+    ];
+    const tabsDef = [['all', 'All'], ['saas', 'SaaS & web'], ['mobile', 'Mobile apps'], ['product', 'Product']];
+    const tabs = tabsDef.map(([id, label]) => ({ label, bg: s.filter === id ? '#ECE8DF' : 'transparent', fg: s.filter === id ? '#0C0C0B' : '#ECE8DF', pick: () => this.setState({ filter: id }) }));
+    const out = {};
+    P.forEach((p, i) => { out['o' + i] = s.filter === 'all' || s.filter === p.cat ? 1 : 0.18; out['h' + i] = () => this.setState({ active: i }); });
+    const act = s.active >= 0 ? P[s.active] : P[0];
+    const stepsDef = [
+      ['01', 'Discover', 'Briefing, user research, moodboards, scope and timeline.'],
+      ['02', 'Design', 'Wireframes, high-fidelity Figma screens and fast feedback loops.'],
+      ['03', 'Build', 'Development in Framer — accessibility, motion and interactions.'],
+      ['04', 'Launch', 'Testing, deployment, SEO and post-launch support.']
+    ];
+    const steps = stepsDef.map(([n, title, desc], i) => ({
+      n, title, desc,
+      numColor: i === s.step ? A : '#8A867D', titleColor: i === s.step ? '#ECE8DF' : '#7A776F',
+      h: i === s.step ? '120px' : '0px', barClass: i === s.step ? 'run' : '',
+      barScale: i <= s.step ? 'scaleX(1)' : 'scaleX(0)',
+      pick: () => { this.setState({ step: i }); if (this.start) this.start(); }
+    }));
+
+    const word = 'curious.'.split('');
+    const letters = word.map((ch, i) => {
+      const cx = ((i + 0.5) / word.length) * s.lw, cy = s.lh / 2;
+      const dx = cx - s.lx, dy = cy - s.ly, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const R = 260, f = d < R ? (R - d) / R : 0;
+      const push = f * 90, tx = (dx / d) * push, ty = (dy / d) * push;
+      const hot = f > 0.35;
+      return { ch, tf: 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + ((dx / d) * f * 18).toFixed(1) + 'deg) scale(' + (1 + f * 0.12).toFixed(3) + ')',
+        color: hot ? A : '#ECE8DF', font: hot ? "'Instrument Serif', serif" : "'Inter Tight', sans-serif", style: hot ? 'italic' : 'normal' };
+    });
+    const MD = [
+      ['Designer', 'mode: designer', 'I turn messy problems into calm, clear interfaces.', '42% 58% 70% 30% / 45% 45% 55% 55%', 0],
+      ['Builder', 'mode: builder', 'I ship what I design — straight into Framer.', '18% 18% 18% 18% / 18% 18% 18% 18%', 45],
+      ['Researcher', 'mode: researcher', 'I start with real people, not assumptions.', '50% 50% 50% 50% / 50% 50% 50% 50%', 0],
+      ['Systems nerd', 'mode: systems', 'Components, tokens and rules — so it all scales.', '70% 30% 30% 70% / 60% 40% 60% 40%', -30]
+    ];
+    const modes = MD.map((m, i) => ({ n: '0' + (i + 1), label: m[0], color: i === s.mode ? '#ECE8DF' : '#6E6B64', numColor: i === s.mode ? A : '#6E6B64', indent: i === s.mode ? '24px' : '0px',
+      pick: () => this.setState({ mode: i, modeHover: true }) }));
+    const cur = MD[s.mode];
+    const styles = [[A, '#0C0C0B', A], ['#ECE8DF', '#0C0C0B', '#ECE8DF'], ['#171715', '#ECE8DF', '#3A3934']];
+    const chips = s.chips.map((c, i) => {
+      const st = styles[i % 3];
+      const gy = s.grav && s.drag !== i ? 88 - (i % 3) * 9 : c.y; const gr = s.grav && s.drag !== i ? ((i * 37) % 30) - 15 : c.r;
+      return { ...c, y: gy, r: gr, bg: st[0], fg: st[1], border: st[2], s: s.drag === i ? 1.12 : 1,
+        tr: s.drag === i ? 'transform .2s' : (s.grav ? 'left .7s, top 1s cubic-bezier(.3,1.5,.55,1) ' + (i * 0.05) + 's, transform .8s' : 'left .7s cubic-bezier(.2,1.2,.4,1), top .7s cubic-bezier(.2,1.2,.4,1), transform .3s'),
+        down: (e) => { this.board = e.currentTarget.parentElement.getBoundingClientRect(); const z = s.zTop + 1;
+          const g = this.state.grav; this.setState({ grav: false, drag: i, zTop: z, chips: this.state.chips.map((k, j) => { const b = g ? { ...k, y: 88 - (j % 3) * 9, r: ((j * 37) % 30) - 15 } : k; return j === i ? { ...b, z } : b; }) }); } };
+    });
+    return {
+      ...out, tabs, steps, chips,
+      copyEmail: () => { try { navigator.clipboard && navigator.clipboard.writeText('sreyadesign89210@gmail.com'); } catch (e) {} this.setState({ copiedE: true }); setTimeout(() => this.setState({ copiedE: false }), 2000); },
+      copyPhone: () => { try { navigator.clipboard && navigator.clipboard.writeText('+918921018447'); } catch (e) {} this.setState({ copiedP: true }); setTimeout(() => this.setState({ copiedP: false }), 2000); },
+      emailBg: s.copiedE ? A : 'transparent', emailFg: s.copiedE ? '#0C0C0B' : '#ECE8DF', emailHint: s.copiedE ? 'Copied ✓' : 'Click to copy',
+      phoneBg: s.copiedP ? A : 'transparent', phoneFg: s.copiedP ? '#0C0C0B' : '#ECE8DF', phoneHint: s.copiedP ? 'Copied ✓' : 'Click to copy',
+      ptypes: ['Product design', 'Website', 'Branding', 'UX research'].map((label, i) => ({ label, bg: s.ptype === i ? A : 'transparent', fg: s.ptype === i ? '#0C0C0B' : '#ECE8DF', border: s.ptype === i ? A : '#3A3934', pick: () => this.setState({ ptype: i }) })),
+      send: () => { if (this.state.sending) return; this.setState({ sending: true }); setTimeout(() => this.setState({ sentF: true, sending: false }), this.reduce() ? 0 : 900); },
+      resetForm: () => this.setState({ sentF: false }),
+      sendLabel: s.sending ? 'Sending…' : 'Send message', sendBg: s.sending ? A : '#ECE8DF', planeTf: s.sending ? 'translate(60px,-60px) rotate(15deg)' : 'none',
+      sent: s.sentF, notSent: !s.sentF,
+      letters, modes, modeTag: cur[1], modeLine: cur[2], modeIdx: '0' + (s.mode + 1), blobR: cur[3], brot: cur[4], bx: s.sx, by: s.sy,
+      magMove: (e) => { const r = rel(e); this.setState({ lx: r.x, ly: r.y, lw: r.w, lh: r.h }); },
+      magLeave: () => this.setState({ lx: -9999, ly: -9999 }),
+      stageMove: (e) => { const r = rel(e); this.setState({ sx: (r.x / r.w - 0.5) * 60, sy: (r.y / r.h - 0.5) * 60 }); },
+      stageLeave: () => this.setState({ sx: 0, sy: 0, modeHover: false }),
+      gravity: () => this.setState({ grav: !this.state.grav }),
+      gravLabel: s.grav ? 'Gravity: on ↓' : 'Gravity: off', gravBg: s.grav ? A : 'transparent', gravFg: s.grav ? '#0C0C0B' : '#ECE8DF',
+
+      count: s.count, countPct: s.count + '%', time: s.time,
+      showSplash: !s.gone, splashPE: s.leaving ? 'none' : 'auto',
+      topT: s.leaving ? 'translateY(-100%)' : 'none', botT: s.leaving ? 'translateY(100%)' : 'none', splashOp: s.leaving ? 0 : 1,
+      scramble: s.scramble, loadLabel: ready ? 'Ready when you are.' : 'Loading the good stuff…',
+      holdOp: ready ? 1 : 0.35, holdScale: s.hold > 0 ? 0.92 : 1, holdBg: s.hold > 0 ? A : '#ECE8DF', holdFg: '#0C0C0B',
+      ringOff: String(389.6 * (1 - s.hold / 100)),
+      holdStart: () => { if (!ready || s.leaving) return; clearInterval(this.holdT);
+        if (this.reduce()) { this.enter(); return; }
+        this.holdT = setInterval(() => { const h = Math.min(100, this.state.hold + 5); this.setState({ hold: h }); if (h >= 100) this.enter(); }, 40); },
+      holdEnd: () => { clearInterval(this.holdT); if (!this.state.leaving) this.setState({ hold: 0 }); },
+      holdClick: (e) => { if (e.detail === 0 && ready) this.enter(); },
+      skip: () => this.enter(),
+      entered: s.entered, notEntered: !s.entered,
+      wordShift: 'translateY(-' + (s.word * 1.25) + 'em)',
+      cx: s.cx, cy: s.cy, co: s.co, rx: s.rx, ry: s.ry, rr: s.rr,
+      moveRoot: (e) => { const r = rel(e); this.setState({ cx: r.x, cy: r.y, co: 1 }); },
+      moveHero: (e) => { const h = e.currentTarget.querySelector('h1'); if (!h) return; const r = h.parentElement.getBoundingClientRect(); this.setState({ rx: e.clientX - r.left + 20, ry: e.clientY - r.top + 20, rr: 150 }); },
+      leaveHero: () => this.setState({ rr: 0 }),
+      mag: 'translate(' + s.mx + 'px,' + s.my + 'px)',
+      magnet: (e) => { const r = rel(e); this.setState({ mx: (r.x - r.w / 2) * 0.3, my: (r.y - r.h / 2) * 0.4 }); },
+      magnetOff: () => this.setState({ mx: 0, my: 0 }),
+      px: s.px, py: s.py, po: s.active >= 0 ? 1 : 0, ps: s.active >= 0 ? 1 : 0.6, pc: act.c, pn: act.n, pt: act.t,
+      moveWork: (e) => { const r = rel(e); this.setState({ px: Math.min(r.x, r.w - 380), py: r.y }); },
+      leaveWork: () => this.setState({ active: -1 }),
+      tf: 'rotateX(' + s.ty + 'deg) rotateY(' + (s.tx + (s.flipped ? 180 : 0)) + 'deg)',
+      tilt: (e) => { const r = rel(e); this.setState({ tx: ((r.x / r.w) - 0.5) * 16, ty: -((r.y / r.h) - 0.5) * 16 }); },
+      untilt: () => this.setState({ tx: 0, ty: 0 }),
+      flip: () => this.setState({ flipped: !this.state.flipped }),
+      dragMove: (e) => { if (this.state.drag < 0 || !this.board) return; const b = this.board;
+        const x = Math.max(6, Math.min(94, ((e.clientX - b.left) / b.width) * 100)); const y = Math.max(16, Math.min(92, ((e.clientY - b.top) / b.height) * 100));
+        const d = this.state.drag; this.setState({ chips: this.state.chips.map((k, j) => (j === d ? { ...k, x, y } : k)) }); },
+      dragEnd: () => { if (this.state.drag >= 0) this.setState({ drag: -1 }); },
+      shuffle: () => this.setState({ chips: this.state.chips.map((k) => ({ ...k, x: 8 + Math.random() * 84, y: 22 + Math.random() * 68, r: Math.round(Math.random() * 24 - 12) })) }),
+      copyLabel: s.copied ? 'Copied to clipboard ✓' : '[YOUR EMAIL] — click to copy',
+      copyBg: s.copied ? A : '#ECE8DF',
+      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText('[YOUR EMAIL]'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2200); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simpld — case study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0C0B}
+a{color:#ECE8DF}a:hover{color:#A9B8A0}
+@keyframes rise{from{transform:translateY(110%);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.live .livebg{position:absolute;inset:0;background:#A9B8A0;transform:translateX(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.live:hover .livebg{transform:translateX(0)}
+.livearr{display:inline-block;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.live:hover .livearr{transform:translate(4px,-4px) rotate(10deg)}
+.lift{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.lift:hover{transform:translateY(-4px)}
+@keyframes wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+.w{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.zoom{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.zoomwrap:hover .zoom{transform:scale(1.04)}
+.lift{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.lift:hover{transform:translateY(-6px);border-color:#A9B8A0}
+.dec{transition:padding .4s cubic-bezier(.2,.8,.2,1)}
+.dec:hover{padding-left:16px}
+.next{position:relative;overflow:hidden;transition:color .4s}
+.next .fillbg{position:absolute;inset:0;background:#A9B8A0;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.next:hover .fillbg{transform:translateY(0)}
+.next:hover{color:#0C0C0B}
+@supports (animation-timeline: view()){.rv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; background: #0C0C0B; color: #ECE8DF; font-family: 'Inter Tight', system-ui, sans-serif; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; background: #A9B8A0; transform-origin: top; transform: scaleY(0); animation: wipe .9s cubic-bezier(.7,0,.2,1) both; z-index: 20; pointer-events: none"></div>
+
+<nav style="max-width: 1360px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<a href="Main.dc.html" style="text-decoration: none; border: 1px solid #3A3934; padding: 12px 20px; border-radius: 999px">← All work</a>
+<span style="color: #8A867D">Case 03 / 06 — Healthcare SaaS platform</span>
+<a href="Parkplus.dc.html" style="text-decoration: none">Next: Parkplus →</a>
+</nav>
+
+<header style="position: relative; max-width: 1360px; margin: 0 auto; padding: 72px 40px 56px; box-sizing: border-box">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9B8A0; animation: fade .8s .3s both; display: inline-block">(03) Healthcare SaaS platform · 2024</span>
+<h1 style="margin: 24px 0 32px; font-weight: 800; font-size: clamp(64px, 12vw, 190px); line-height: .9; letter-spacing: -0.06em; overflow: hidden; padding-bottom: .06em"><span class="w" style="animation-delay: 0.150s">S</span><span class="w" style="animation-delay: 0.195s">i</span><span class="w" style="animation-delay: 0.240s">m</span><span class="w" style="animation-delay: 0.285s">p</span><span class="w" style="animation-delay: 0.330s">l</span><span class="w" style="animation-delay: 0.375s">d</span></h1>
+<p style="margin: 0; max-width: 820px; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #C9C5BC; animation: fade 1s .7s both">Making a healthcare SaaS platform feel calm, clear and trustworthy.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px; animation: fade 1s .9s both">
+<a href="https://simpld.in/index.html" target="_blank" rel="noopener" class="live" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; text-decoration: none; background: #ECE8DF; color: #0C0C0B; padding: 20px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">
+<span class="livebg" aria-hidden="true"></span>
+<span style="position: relative; width: 9px; height: 9px; border-radius: 50%; background: #0C0C0B; animation: pulse 1.6s ease-in-out infinite"></span>
+<span style="position: relative">View live website</span>
+<span class="livearr" style="position: relative">↗</span></a>
+</div>
+<svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="position: absolute; right: 70px; bottom: -110px; z-index: 3; background: #0C0C0B; border-radius: 50%; animation: spin 16s linear infinite">
+<defs><path id="c03" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
+<text font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="5" fill="#A9B8A0"><textPath href="#c03">CASE STUDY · SIMPLD · CASE STUDY ·</textPath></text>
+</svg>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; animation: fade 1.1s .9s both">
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #A9B8A0; "><img class="zoom" src="/_blob/23f790c10d13880181629c3a8a91c4c7" alt="Simpld dashboard on a laptop and phone in a dental clinic" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 24px; margin-top: 40px"><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Role</span><span style="font-size: 18px; font-weight: 500">Designer</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Client</span><span style="font-size: 18px; font-weight: 500">Elevate Technologies</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Timeline</span><span style="font-size: 18px; font-weight: 500">5 weeks</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Year</span><span style="font-size: 18px; font-weight: 500">2024</span></div><div style="padding: 22px 0; border-top: 1px solid #2A2926; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">Tools</span><span style="font-size: 18px; font-weight: 500">Figma</span></div></div>
+</section>
+
+<section class="rv" style="max-width: 1360px; margin: 0 auto; padding: 140px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(01)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">The <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #A9B8A0">problem</span></h2></div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.4; letter-spacing: -0.01em">Dental clinics often struggle with managing appointments, patient records, treatment plans and billing across disconnected workflows. Clinicians and administrative staff spend valuable time handling repetitive tasks, making it harder to maintain an organised and seamless patient experience.</p>
+<div style="background: #A9B8A0; color: #0C0C0B; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">The solution, in short</span><p style="margin: 0; font-size: 19px; line-height: 1.5">SIMPLD brings essential dental clinic operations into one centralised platform. By simplifying appointment scheduling, patient management, treatment tracking and billing, it helps clinics streamline daily workflows and focus more on patient care.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(02)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">Research &amp; <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #A9B8A0">insights</span></h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[User interviews]</span><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[Competitor audit]</span><span style="border: 1px solid #3A3934; border-radius: 999px; padding: 10px 16px">[Survey]</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9B8A0">01</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Insight 01</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">[What you learned from users, and why it changed the design.]</p></div><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9B8A0">02</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Insight 02</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">[What you learned from users, and why it changed the design.]</p></div><div class="lift rv" style="flex: 1 1 280px; background: #171715; border: 1px solid #2A2926; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 20px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9B8A0">03</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Insight 03</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C5BC">[What you learned from users, and why it changed the design.]</p></div></div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px">
+<div class="rv" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(03)</span>
+<h2 style="margin: 0 0 16px; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">How it took <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #A9B8A0">shape</span></h2>
+<div style="border-bottom: 1px solid #2A2926"><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9B8A0; padding-top: 8px">01</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Centralising Clinic Operations</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Designed a unified dashboard that brings appointments, patients, billing and inventory into one accessible workspace.</span></div></div><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9B8A0; padding-top: 8px">02</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Simplifying Patient Management</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Created structured patient profiles with easy access to medical records, prescriptions, treatment plans and appointment history.</span></div></div><div class="dec" style="display: flex; gap: 28px; padding: 28px 0; border-top: 1px solid #2A2926"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9B8A0; padding-top: 8px">03</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Integrating Smart Communication</span><span style="font-size: 16px; line-height: 1.55; color: #C9C5BC">Focused on AI-powered WhatsApp assistance and automated communication to reduce repetitive administrative tasks.</span></div></div></div>
+</div>
+<div class="rv" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #24231F; "><img class="zoom" src="/_blob/26979567b89c06ac98d187ef82acb418" alt="Simpld overview: problem, features, devices, workflows and analytics" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+<div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #1C1B19; "><img class="zoom" src="/_blob/68f5bd71a8ae54ec8fae530f969e90ce" alt="Simpld screens for dashboard, appointments, patients, treatment plans, billing and analytics" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; padding: 0"></div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A867D">(04)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">The final <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #A9B8A0">design</span></h2></div>
+<div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #A9B8A0; "><img class="zoom" src="/_blob/0143671f752f89ab9ff5d4a651c4d690" alt="Simpld final design: landing page, dashboard, appointments, patients, treatment plan and analytics" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; padding: 0"></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #24231F; "><img class="zoom" src="/_blob/fe0f4b7fa99d7a0cf11fcd0607147856" alt="Simpld clinic dashboard on a laptop, with appointments, revenue and outstanding dues" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; box-sizing: border-box; padding: 28px"></div></div><div class="rv"><div class="zoomwrap" style="border-radius: 18px; overflow: hidden; background: #1C1B19; "><img class="zoom" src="/_blob/2c25df6ee1bee693113d46125f2cac81" alt="Simpld mobile app on two phones" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; box-sizing: border-box; padding: 28px"></div></div>
+</div>
+</section>
+
+<section style="margin-top: 140px; background: #A9B8A0; color: #0C0C0B">
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">(05)</span><h2 style="margin: 0; font-weight: 800; font-size: clamp(44px, 5vw, 76px); line-height: .92; letter-spacing: -0.05em">Results</h2></div>
+<p class="rv" style="margin: 0; max-width: 900px; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">“SIMPLD taught me how thoughtful UX design can simplify complex healthcare operations and create more organised experiences for both clinicians and patients.”</p>
+<a href="https://simpld.in/index.html" target="_blank" rel="noopener" class="lift" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; text-decoration: none; background: #0C0C0B; color: #ECE8DF; padding: 20px 30px; border-radius: 999px; font-weight: 600; font-size: 17px">See it live ↗</a>
+</div>
+</section>
+
+<a href="Parkplus.dc.html" class="next" style="display: block; text-decoration: none; border-bottom: 1px solid #2A2926">
+<span class="fillbg" aria-hidden="true"></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 16px; max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">Next case — (04) Smart parking app</span>
+<span style="font-weight: 800; font-size: clamp(64px, 11vw, 170px); line-height: .88; letter-spacing: -0.06em">Parkplus →</span>
+</span>
+</a>
+<footer style="max-width: 1360px; margin: 0 auto; padding: 28px 40px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A867D">
+<a href="Main.dc.html" style="text-decoration: none">← All work</a><span>© 2026 Sreya Sajeev Kumar K</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6320}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
